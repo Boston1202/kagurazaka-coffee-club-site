@@ -1,23 +1,143 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+// src/layouts/Layout.astro
+import { ClientRouter } from 'astro:transitions';
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/member", label: "Member" },
+  { href: "/schedule", label: "Schedule" },
+  { href: "/news", label: "News" },
+  { href: "/contact", label: "Contact" },
+];
+---
+
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | 神楽坂珈琲会</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <ClientRouter />
+  </head>
+  
+  <body class="bg-[#E3D5C1] text-neutral-800 font-['Poppins',sans-serif] m-0 overflow-x-hidden">
+    
+    <header id="main-header" class="fixed top-0 left-0 w-full h-16 bg-black text-white z-[100] flex items-center px-4 md:px-10 border-b border-[#452F27] transition-colors duration-300">
+      <button id="menu-btn" class="md:hidden w-8 h-6 relative z-[110] cursor-pointer mr-4 flex flex-col justify-between">
+        <span class="menu-line w-full h-[2px] bg-white transition-all duration-300"></span>
+        <span class="menu-line w-full h-[2px] bg-white transition-all duration-300"></span>
+        <span class="menu-line w-full h-[2px] bg-white transition-all duration-300"></span>
+      </button>
+
+      <div class="font-['Noto_Serif_JP',serif] text-lg font-bold tracking-widest relative z-[110]">神楽坂珈琲会</div>
+      <nav class="flex-1 hidden md:block">
+        <ul class="flex justify-end gap-x-6 gap-y-2 text-sm tracking-wider uppercase m-0 p-0 list-none">
+          {navLinks.map(link => (
+            <li><a href={link.href} class="hover:text-amber-200 transition-colors duration-300 no-underline text-white">{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+
+    <nav id="mobile-menu" class="fixed inset-0 bg-black z-[95] flex flex-col items-center justify-center opacity-0 pointer-events-none md:hidden transition-opacity duration-300">
+      <ul class="flex flex-col gap-8 text-center text-2xl tracking-wider uppercase m-0 p-0 list-none pt-16">
+        {navLinks.map(link => (
+          <li><a href={link.href} class="text-white no-underline hover:text-amber-200 block p-2 mobile-link">{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="pt-16">
+      <slot />
+    </div>
+
+    <div id="pour-overlay" transition:persist class="fixed bottom-0 left-0 w-full h-0 bg-[#452F27] z-[80] overflow-hidden hidden" style="pointer-events: none;">
+      <div class="w-full h-full bg-[#452F27]"></div>
+    </div>
+
+    <script>
+      import { gsap } from "gsap";
+
+      const initMenu = () => {
+        const header = document.getElementById('main-header') as HTMLElement | null;
+        const menuBtn = document.getElementById('menu-btn') as HTMLElement | null;
+        const mobileMenu = document.getElementById('mobile-menu') as HTMLElement | null;
+        const lines = document.querySelectorAll('.menu-line');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        if (menuBtn && mobileMenu && header && lines.length === 3) {
+          menuBtn.onclick = () => {
+            isMenuOpen = !isMenuOpen;
+
+            // メニュー自体の表示切替
+            gsap.to(mobileMenu, { opacity: isMenuOpen ? 1 : 0, duration: 0.3, pointerEvents: isMenuOpen ? "auto" : "none" });
+
+            // 【修正】メニューが開いている間は、ヘッダー下の「茶色の線」を消す！
+            gsap.to(header, { borderBottomColor: isMenuOpen ? "transparent" : "#452F27", duration: 0.3 });
+
+            // 三本線のアニメーション
+            if (isMenuOpen) {
+              gsap.to(lines[0], { y: 11, rotate: 45, duration: 0.3 });
+              gsap.to(lines[1], { opacity: 0, duration: 0.3 });
+              gsap.to(lines[2], { y: -11, rotate: -45, duration: 0.3 });
+            } else {
+              gsap.to(lines[0], { y: 0, rotate: 0, duration: 0.3 });
+              gsap.to(lines[1], { opacity: 1, duration: 0.3 });
+              gsap.to(lines[2], { y: 0, rotate: 0, duration: 0.3 });
+            }
+          };
+
+          mobileLinks.forEach(link => {
+            (link as HTMLElement).onclick = () => {
+              isMenuOpen = false;
+              gsap.to(mobileMenu, { opacity: 0, pointerEvents: "none", duration: 0.3 });
+              gsap.to(header, { borderBottomColor: "#452F27" });
+              gsap.to(lines[0], { y: 0, rotate: 0 });
+              gsap.to(lines[1], { opacity: 1 });
+              gsap.to(lines[2], { y: 0, rotate: 0 });
+            };
+          });
+        }
+      };
+      
+      document.addEventListener('astro:page-load', initMenu);
+
+      document.addEventListener('astro:before-preparation', (ev) => {
+        const overlay = document.getElementById('pour-overlay');
+        if (!overlay || ev.to.pathname === '/' || ev.to.pathname === ev.from.pathname) return;
+
+        const originalLoader = ev.loader;
+        ev.loader = async () => {
+          gsap.set(overlay, { display: "block" });
+          // 高さをヘッダーのすぐ下までに指定
+          await gsap.to(overlay, { 
+            height: "calc(100vh - 4rem)", 
+            duration: 0.6, 
+            ease: "power2.inOut" 
+          });
+          await originalLoader();
+        };
+      });
+
+      document.addEventListener('astro:after-swap', () => {
+        const overlay = document.getElementById('pour-overlay');
+        if (overlay && window.getComputedStyle(overlay).display !== "none") {
+          gsap.timeline()
+            .to(overlay, { height: "0%", duration: 0.6, ease: "power2.inOut", delay: 0.1 })
+            .set(overlay, { display: "none" });
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,114 @@
+---
+// src/pages/contact.astro
+import Layout from '../layouts/Layout.astro';
+
+// 新入生向けリンク
+const studentLinks = [
+  { label: "Instagram", url: "https://www.instagram.com/kagurazaka.coffee?igsh=Z2NybDl4cXBhOTNv", color: "bg-[#E1306C]", icon: "📸" },
+  { label: "LINE オープンチャット", url: "https://line.me/ti/g2/0aI6FiK2EPOhcS4oCmD1SVOVSNmo6KJbEogvfQ?utm_source=invitation&utm_medium=link_copy&utm_campaign=default", color: "bg-[#06C755]", icon: "💬" },
+  { label: "Lit.link", url: "https://lit.link/kagurazakacoffee2026", color: "bg-[#452F27]", icon: "🔗" },
+];
+---
+
+<Layout title="Contact">
+  
+  <section class="w-full pt-24 pb-16 px-6 md:px-12 lg:px-20 overflow-hidden text-center">
+    <div class="max-w-5xl mx-auto">
+      <p class="text-sm uppercase tracking-[0.5em] text-[#452F27]/60 font-light mb-4 fade-in">Get in Touch</p>
+      <h1 class="text-4xl md:text-6xl font-bold text-[#452F27] font-['Noto_Serif_JP',serif] leading-tight fade-in">
+        Contact
+      </h1>
+      <p class="mt-8 text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed fade-in font-sans">
+        神楽坂珈琲会へのお問い合わせはこちらから。<br class="hidden md:inline"/>
+        活動への参加希望や、コラボレーションのご相談をお待ちしております。
+      </p>
+    </div>
+  </section>
+
+  <section class="py-20 px-6 md:px-12 lg:px-20">
+    <div class="max-w-4xl mx-auto bg-white/60 backdrop-blur-md rounded-[2.5rem] p-10 md:p-16 border border-[#452F27]/5 shadow-sm fade-in">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl md:text-3xl font-bold text-[#452F27] font-['Noto_Serif_JP',serif] mb-4">学生・新入生の方へ</h2>
+        <p class="text-sm text-neutral-500 font-sans leading-relaxed">
+          見学・体験の申し込みや、サークルの雰囲気について知りたい方は、<br class="hidden md:inline"/>
+          SNSまたは公式LINEからお気軽にご連絡ください！
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        {studentLinks.map((link) => (
+          <a 
+            href={link.url} 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class:list={[
+              "flex items-center justify-center gap-3 w-full py-5 rounded-full text-white font-bold tracking-widest transition-all hover:scale-[1.02] shadow-md",
+              link.color
+            ]}
+          >
+            <span>{link.icon}</span>
+            <span class="font-['Poppins',sans-serif]">{link.label}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 bg-[#452F27] text-[#E3D5C1] px-6 md:px-12 lg:px-20">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <h2 class="text-3xl md:text-4xl font-bold font-['Noto_Serif_JP',serif] mb-6">企業様・他団体様へ</h2>
+        <p class="opacity-70 text-sm md:text-base leading-loose font-sans">
+          カフェ出店のご依頼、取材、インカレ交流、共同イベント等のご相談は、<br class="hidden md:inline"/>
+          InstagramのDMまたは下記メールアドレスまでお願い申し上げます。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 fade-in">
+        <a 
+          href="https://www.instagram.com/kagurazaka.coffee?igsh=Z2NybDl4cXBhOTNv" 
+          target="_blank" 
+          class="bg-white/10 hover:bg-white/20 border border-white/20 p-8 rounded-3xl transition-all group"
+        >
+          <p class="text-xs uppercase tracking-widest opacity-60 mb-2 font-['Poppins',sans-serif]">Social Media</p>
+          <h3 class="text-xl font-bold font-['Noto_Serif_JP',serif] group-hover:text-white transition-colors">Instagram DM</h3>
+          <p class="mt-4 text-sm opacity-60 font-sans">公式アカウント宛にメッセージをお送りください。担当者が確認次第、返信いたします。</p>
+        </a>
+
+        <div class="bg-white/10 border border-white/20 p-8 rounded-3xl">
+          <p class="text-xs uppercase tracking-widest opacity-60 mb-2 font-['Poppins',sans-serif]">Email Address</p>
+          <h3 class="text-xl font-bold font-['Noto_Serif_JP',serif]">Official Email</h3>
+          <a href="mailto:kagurazakacoffee@gmail.com" class="mt-4 block text-lg font-bold border-b border-[#E3D5C1]/30 pb-1 hover:text-white transition-all overflow-hidden text-ellipsis">
+            kagurazakacoffee@gmail.com
+          </a>
+          <p class="mt-4 text-xs opacity-50 font-sans">※件名に「団体名・お問い合わせ内容」をご記載いただけますと幸いです。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    gsap.registerPlugin(ScrollTrigger);
+
+    document.addEventListener('astro:page-load', () => {
+      const fadeElements = document.querySelectorAll('.fade-in');
+      fadeElements.forEach((el) => {
+        gsap.fromTo(el, 
+          { opacity: 0, y: 20 },
+          { 
+            opacity: 1, 
+            y: 0, 
+            duration: 0.8, 
+            scrollTrigger: {
+              trigger: el,
+              start: "top 90%",
+              toggleActions: "play none none none"
+            }
+          }
+        );
+      });
+    });
+  </script>
+</Layout>

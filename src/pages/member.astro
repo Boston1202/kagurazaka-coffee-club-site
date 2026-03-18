@@ -1,0 +1,126 @@
+---
+// src/pages/member.astro
+import Layout from '../layouts/Layout.astro';
+
+// 3年生幹部データ（最新の趣味・珈琲データに更新済み）
+const seniors = [
+  { role: "代表", name: "I.T", dept: "理学部第一部", coffee: "マンデリン", hobby: "数学" },
+  { role: "副代表", name: "T.N", dept: "理学部第二部", coffee: "マンデリン", hobby: "読書" },
+  { role: "会計", name: "A.K", dept: "経営学部", coffee: "カフェラテ", hobby: "筋トレ" },
+  { role: "イベント担当", name: "T.R", dept: "理学部第一部", coffee: "グアテマラ", hobby: "お散歩" },
+  { role: "渉外担当", name: "N.T", dept: "経営学部", coffee: "キャラメルマキアート", hobby: "テニス" },
+];
+
+// 2年生幹部データ
+const juniors = [
+  { role: "技術担当", name: "I.E", dept: "理学部第一部", coffee: "ﾆｮｯｷ", hobby: "カフェ巡り" },
+  { role: "SNS担当", name: "M.H", dept: "経営学部", coffee: "マンデリン", hobby: "写真" },
+  { role: "会計補佐", name: "Y.K", dept: "理学部第一部", coffee: "味噌汁", hobby: "推し活" },
+  { role: "会計補佐", name: "Y.K", dept: "経営学部", coffee: "抹茶", hobby: "J-Rock" },
+];
+---
+
+<Layout title="Member">
+  
+  <section class="w-full pt-24 pb-32 px-6 md:px-12 lg:px-20 overflow-hidden">
+    <div class="max-w-5xl mx-auto text-center flex flex-col items-center">
+      <p class="text-sm uppercase tracking-[0.5em] text-[#452F27]/60 font-light mb-4 fade-in">Our Community</p>
+      
+      <h1 class="text-4xl md:text-6xl font-bold text-[#452F27] font-['Noto_Serif_JP',serif] leading-tight fade-in">
+        Member<br class="md:hidden" />
+      </h1>
+
+      <div class="mt-20 flex justify-center fade-in">
+        <div class="inline-flex items-baseline gap-2 bg-[#452F27] text-[#E3D5C1] px-10 py-5 sm:px-16 sm:py-8 rounded-full shadow-lg transition-transform hover:scale-105">
+          <span class="text-6xl md:text-8xl font-bold font-['Poppins',sans-serif]">150</span>
+          <span class="text-xl md:text-2xl font-bold font-['Noto_Serif_JP',serif] tracking-wider uppercase opacity-80">Members</span>
+        </div>
+      </div>
+
+      <p class="mt-16 text-neutral-600 max-w-xl mx-auto leading-loose fade-in font-sans">
+        2025年度、神楽坂珈琲会には2025年時点で150名を超えるメンバーが在籍しています。<br/>
+        多種多様な仲間たちが、それぞれのスタイルでコーヒーライフを満喫しています。
+      </p>
+    </div>
+  </section>
+
+  <section class="py-32 px-6 md:px-12 lg:px-20 border-t border-[#452F27]/5 bg-white/30">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-[#452F27] font-['Noto_Serif_JP',serif] text-center mb-20 fade-in after:content-[''] after:block after:w-12 after:h-[2px] after:bg-[#452F27] after:mx-auto after:mt-4">幹部紹介</h2>
+
+      <div class="mb-24">
+        <h3 class="text-xl font-bold text-[#452F27]/60 font-['Poppins',sans-serif] tracking-widest mb-10 fade-in border-l-4 border-[#452F27] pl-4">3rd Year</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          {seniors.map((member, index) => (
+            <div class:list={[
+              "bg-white/60 backdrop-blur-sm p-6 rounded-2xl border border-[#452F27]/10 flex items-center gap-6 shadow-sm hover:shadow-md transition-shadow fade-in",
+              {
+                // 代表(index:0)だけPC版で2列ぶち抜きの中央に配置
+                "md:col-span-2 md:w-[calc(50%-12px)] md:mx-auto": index === 0
+              }
+            ]}>
+              <div class="w-20 h-20 md:w-24 md:h-24 bg-[#E3D5C1] rounded-full flex items-center justify-center shadow-inner overflow-hidden flex-shrink-0">
+                <span class="text-5xl opacity-40">👤</span>
+              </div>
+              <div class="flex-1">
+                <p class="text-xs font-bold text-amber-800 tracking-tighter mb-1 uppercase font-sans">{member.role} / {member.dept}</p>
+                <p class="text-xl font-bold text-[#452F27] font-['Noto_Serif_JP',serif] mb-2">{member.name}</p>
+                <div class="text-[11px] md:text-xs text-neutral-500 font-medium space-y-1 font-sans">
+                  <p><span class="opacity-50">Favorite:</span> {member.coffee}</p>
+                  <p><span class="opacity-50">Hobby:</span> {member.hobby}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-xl font-bold text-[#452F27]/60 font-['Poppins',sans-serif] tracking-widest mb-10 fade-in border-l-4 border-[#452F27] pl-4">2nd Year</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {juniors.map((member) => (
+            <div class="bg-white/60 backdrop-blur-sm p-6 rounded-2xl border border-[#452F27]/10 flex items-center gap-6 shadow-sm hover:shadow-md transition-shadow fade-in">
+              <div class="w-20 h-20 md:w-24 md:h-24 bg-[#E3D5C1] rounded-full flex items-center justify-center shadow-inner overflow-hidden flex-shrink-0">
+                <span class="text-5xl opacity-40">👤</span>
+              </div>
+              <div class="flex-1">
+                <p class="text-xs font-bold text-amber-800 tracking-tighter mb-1 uppercase font-sans">{member.role} / {member.dept}</p>
+                <p class="text-xl font-bold text-[#452F27] font-['Noto_Serif_JP',serif] mb-2">{member.name}</p>
+                <div class="text-[11px] md:text-xs text-neutral-500 font-medium space-y-1 font-sans">
+                  <p><span class="opacity-50">Favorite:</span> {member.coffee}</p>
+                  <p><span class="opacity-50">Hobby:</span> {member.hobby}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    gsap.registerPlugin(ScrollTrigger);
+
+    document.addEventListener('astro:page-load', () => {
+      const fadeElements = document.querySelectorAll('.fade-in');
+      fadeElements.forEach((el) => {
+        gsap.fromTo(el, 
+          { opacity: 0, y: 20 },
+          { 
+            opacity: 1, 
+            y: 0, 
+            duration: 0.8, 
+            scrollTrigger: {
+              trigger: el,
+              start: "top 90%",
+              toggleActions: "play none none none"
+            }
+          }
+        );
+      });
+    });
+  </script>
+</Layout>

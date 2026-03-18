@@ -1,0 +1,139 @@
+---
+// src/pages/schedule.astro
+import Layout from '../layouts/Layout.astro';
+
+// 新歓期間の予定データ
+const welcomeSchedule = [
+  { date: "4/12", day: "日", title: "課外活動ガイダンス", icon: "📢" },
+  { date: "4/14", day: "火", title: "通常活動", icon: "☕" },
+  { date: "4/15", day: "水", title: "コーヒー飲み比べ", icon: "🧪" },
+  { date: "4/16", day: "木", title: "コーヒーに合うお菓子", icon: "🍪" },
+  { date: "4/21", day: "火", title: "コーヒーに合うお菓子", icon: "🍩" },
+  { date: "4/22", day: "水", title: "通常活動", icon: "☕" },
+  { date: "4/23", day: "木", title: "コーヒー飲み比べ", icon: "👅" },
+  { date: "4/28", day: "火", title: "コーヒー飲み比べ", icon: "✨" },
+  { date: "4/29", day: "水", title: "コーヒーに合うお菓子", icon: "🧁" },
+  { date: "4/30", day: "木", title: "通常活動", icon: "☕" },
+];
+
+// 年間予定データ
+const yearlyPlans = [
+  // 【修正】5月のイベントにボドゲ大会を追加しました
+  { month: "5月", events: ["カフェ巡りを開催予定", "BBQを開催予定", "ボドゲ大会を開催予定"], bg: "bg-orange-50" },
+  { month: "6月", events: ["第3回 KBCを開催予定"], bg: "bg-blue-50" },
+  { month: "8月", events: ["カフェ巡りを開催予定", "夏合宿を開催予定"], bg: "bg-yellow-50" },
+  { month: "3月", events: ["冬合宿を開催予定"], bg: "bg-blue-100" },
+];
+---
+
+<Layout title="Schedule">
+  
+  <section class="w-full pt-24 pb-16 px-6 md:px-12 lg:px-20 overflow-hidden">
+    <div class="max-w-5xl mx-auto text-center">
+      <p class="text-sm uppercase tracking-[0.5em] text-[#452F27]/60 font-light mb-4 fade-in">Calendar</p>
+      <h1 class="text-4xl md:text-6xl font-bold text-[#452F27] font-['Noto_Serif_JP',serif] leading-tight fade-in">
+        Schedule
+      </h1>
+      <p class="mt-8 text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed fade-in font-sans">
+        新歓期間の体験イベントから、年間を通したワクワクする企画まで。<br class="hidden md:inline"/>
+        神楽坂珈琲会のこれからの予定をご紹介します。
+      </p>
+    </div>
+  </section>
+
+  <section class="py-20 px-6 md:px-12 lg:px-20 border-t border-[#452F27]/5">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex items-center gap-4 mb-12 fade-in">
+        <h2 class="text-2xl md:text-3xl font-bold text-[#452F27] font-['Noto_Serif_JP',serif]">新歓活動</h2>
+        <span class="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full uppercase tracking-widest">Welcome Days</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {welcomeSchedule.map((item) => (
+          <div class="bg-white/80 p-5 rounded-2xl border border-[#452F27]/5 flex items-center gap-5 shadow-sm hover:shadow-md transition-all fade-in group">
+            <div class="text-center border-r border-[#452F27]/10 pr-5">
+              <p class="text-xl font-bold text-[#452F27] font-['Poppins',sans-serif]">{item.date}</p>
+              <p class="text-[10px] font-bold text-neutral-400">({item.day})</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xl group-hover:scale-120 transition-transform">{item.icon}</span>
+              <p class="font-bold text-[#452F27] font-['Noto_Serif_JP',serif]">{item.title}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 bg-[#452F27] text-[#E3D5C1] px-6 md:px-12 lg:px-20">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-20 fade-in">
+        <h2 class="text-3xl md:text-4xl font-bold font-['Noto_Serif_JP',serif] mb-4">これからの予定</h2>
+        <p class="opacity-60 text-sm tracking-widest uppercase font-['Poppins',sans-serif]">Annual Plans</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+        {yearlyPlans.map((plan) => (
+          <div class="bg-white/10 backdrop-blur-md p-8 rounded-[2rem] border border-white/10 fade-in hover:bg-white/20 transition-colors">
+            <p class="text-4xl font-bold font-['Poppins',sans-serif] mb-6 border-b border-white/20 pb-4">{plan.month}</p>
+            <ul class="space-y-3">
+              {plan.events.map((event) => (
+                <li class="text-sm font-medium opacity-90 leading-relaxed">• {event}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="max-w-3xl mx-auto text-center space-y-8 fade-in">
+        <div class="h-[1px] w-20 bg-[#E3D5C1]/30 mx-auto mb-12"></div>
+        <p class="text-lg md:text-xl leading-loose font-medium font-['Noto_Serif_JP',serif]">
+          その他、ボードゲーム大会やカフェ巡りなど、<br class="hidden md:inline"/>
+          メンバーの「やりたい！」に合わせた様々な企画を随時実施予定！
+        </p>
+        <p class="text-sm opacity-60 leading-loose font-sans">
+          昨年度実績：ハロウィンパーティー、テイスティング会、<br class="hidden md:inline"/>
+          オリジナルドリンク作成など
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-32 px-6 text-center">
+    <div class="max-w-3xl mx-auto fade-in">
+      <h2 class="text-2xl md:text-3xl font-bold text-[#452F27] font-['Noto_Serif_JP',serif] mb-12">
+        最新の活動情報はSNSをチェック！
+      </h2>
+      <div class="flex justify-center">
+        <a href="/" class="px-10 py-4 border-2 border-[#452F27] text-[#452F27] rounded-full hover:bg-[#452F27] hover:text-white transition-all duration-300 font-bold tracking-widest text-sm uppercase">
+          Back to Home
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    gsap.registerPlugin(ScrollTrigger);
+
+    document.addEventListener('astro:page-load', () => {
+      const fadeElements = document.querySelectorAll('.fade-in');
+      fadeElements.forEach((el) => {
+        gsap.fromTo(el, 
+          { opacity: 0, y: 20 },
+          { 
+            opacity: 1, 
+            y: 0, 
+            duration: 0.8, 
+            scrollTrigger: {
+              trigger: el,
+              start: "top 90%",
+              toggleActions: "play none none none"
+            }
+          }
+        );
+      });
+    });
+  </script>
+</Layout>
