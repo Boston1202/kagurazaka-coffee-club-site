@@ -4,19 +4,19 @@ import Layout from '../layouts/Layout.astro';
 
 // 3年生幹部データ（最新の趣味・珈琲データに更新済み）
 const seniors = [
-  { role: "代表", name: "I.T", dept: "理学部第一部", coffee: "マンデリン", hobby: "数学" },
+  { role: "代表", name: "I.T", dept: "理学部第一部", coffee: "黒豆", hobby: "数学" },
   { role: "副代表", name: "T.N", dept: "理学部第二部", coffee: "マンデリン", hobby: "読書" },
-  { role: "会計", name: "A.K", dept: "経営学部", coffee: "カフェラテ", hobby: "筋トレ" },
-  { role: "イベント担当", name: "T.R", dept: "理学部第一部", coffee: "グアテマラ", hobby: "お散歩" },
+  { role: "会計", name: "A.K", dept: "経営学部", coffee: "ラテアート", hobby: "筋トレ" },
+  { role: "イベント担当", name: "T.R", dept: "理学部第一部", coffee: "エチオピア", hobby: "散歩" },
   { role: "渉外担当", name: "N.T", dept: "経営学部", coffee: "キャラメルマキアート", hobby: "テニス" },
 ];
 
 // 2年生幹部データ
 const juniors = [
-  { role: "技術担当", name: "I.E", dept: "理学部第一部", coffee: "ﾆｮｯｷ", hobby: "カフェ巡り" },
+  { role: "技術担当", name: "I.E", dept: "理学部第一部", coffee: "ソフトドリンク", hobby: "カフェ巡り" },
   { role: "SNS担当", name: "M.H", dept: "経営学部", coffee: "マンデリン", hobby: "写真" },
   { role: "会計補佐", name: "Y.K", dept: "理学部第一部", coffee: "味噌汁", hobby: "推し活" },
-  { role: "会計補佐", name: "Y.K", dept: "経営学部", coffee: "抹茶", hobby: "J-Rock" },
+  { role: "会計補佐", name: "Y.K,R", dept: "経営学部", coffee: "抹茶", hobby: "J-Rock" },
 ];
 ---
 
@@ -32,8 +32,8 @@ const juniors = [
 
       <div class="mt-20 flex justify-center fade-in">
         <div class="inline-flex items-baseline gap-2 bg-[#452F27] text-[#E3D5C1] px-10 py-5 sm:px-16 sm:py-8 rounded-full shadow-lg transition-transform hover:scale-105">
-          <span class="text-6xl md:text-8xl font-bold font-['Poppins',sans-serif]">150</span>
-          <span class="text-xl md:text-2xl font-bold font-['Noto_Serif_JP',serif] tracking-wider uppercase opacity-80">Members</span>
+            <span id="count-up" class="text-6xl md:text-8xl font-bold font-['Poppins',sans-serif]">0</span>
+            <span class="text-xl md:text-2xl font-bold font-['Noto_Serif_JP',serif] tracking-wider uppercase opacity-80">Members</span>
         </div>
       </div>
 
@@ -99,28 +99,33 @@ const juniors = [
     </div>
   </section>
 
-  <script>
-    import { gsap } from "gsap";
-    import { ScrollTrigger } from "gsap/ScrollTrigger";
-    gsap.registerPlugin(ScrollTrigger);
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  gsap.registerPlugin(ScrollTrigger);
 
-    document.addEventListener('astro:page-load', () => {
-      const fadeElements = document.querySelectorAll('.fade-in');
-      fadeElements.forEach((el) => {
-        gsap.fromTo(el, 
-          { opacity: 0, y: 20 },
-          { 
-            opacity: 1, 
-            y: 0, 
-            duration: 0.8, 
-            scrollTrigger: {
-              trigger: el,
-              start: "top 90%",
-              toggleActions: "play none none none"
-            }
-          }
-        );
+  document.addEventListener('astro:page-load', () => {
+    // --- 既存のフェードインアニメーションなどがあればその下に ---
+
+    // カウントアップ演出
+    const countElement = document.getElementById("count-up");
+    if (countElement) {
+      gsap.to({ count: 0 }, {
+        count: 150, // 目標人数
+        duration: 2.5, // 2.5秒かけてカウント
+        ease: "power4.out", // 最後にかけてゆっくりになる心地よい動き
+        scrollTrigger: {
+          trigger: countElement,
+          start: "top 90%", // 画面の下から10%のところで見えたら開始
+          toggleActions: "play none none none"
+        },
+        onUpdate: function () {
+          // 進行中の数字を整数にして表示
+          countElement.innerText = Math.floor(this.targets()[0].count).toString();
+        }
       });
-    });
-  </script>
+    }
+  });
+</script>
+
 </Layout>

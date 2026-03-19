@@ -14,43 +14,76 @@ import Layout from '../layouts/Layout.astro';
 
   <main class="w-full px-6 md:px-12 lg:px-20 pt-10 md:pt-0 pb-32">
     <div class="w-full max-w-7xl mx-auto flex flex-col md:flex-row md:items-start gap-12 lg:gap-24 relative">
+      
       <div class="w-full md:w-5/12 h-auto md:h-[calc(100vh-64px)] md:sticky md:top-16 flex items-center justify-center md:items-center order-1 pb-16 md:pb-0 z-10 transition-all duration-500">
         <div class="w-64 h-64 md:w-80 md:h-80 lg:w-[420px] lg:h-[420px] bg-white rounded-full flex items-center justify-center shadow-2xl border-4 border-[#452F27]/10 overflow-hidden p-4">
           <img src="/KCClogo.PNG" alt="神楽坂珈琲会アイコン" class="w-full h-full object-contain" />
         </div>
       </div>
+
       <div class="w-full md:w-7/12 flex flex-col md:items-center order-2">
+        
         <div class="w-full md:h-[calc(100vh-64px)] flex flex-col justify-center items-center md:items-start pt-8 md:pt-0 pb-16 md:pb-0 relative z-10">
           <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-[#452F27] font-['Noto_Serif_JP',serif] leading-tight tracking-tight relative z-10">
             神楽坂<br />珈琲会
           </h1>
           <p class="mt-6 text-sm md:text-base uppercase tracking-[0.5em] text-neutral-500 font-light relative z-10">Kagurazaka Coffee Club</p>
         </div>
+
         <div class="w-full text-[#452F27] leading-[2.2] tracking-wider font-['Noto_Serif_JP',serif] relative z-10 pb-24 md:pb-32">
-          <p class="font-bold text-center md:text-left text-2xl md:text-3xl mb-16 md:mb-12 relative after:content-[''] after:absolute after:-bottom-5 after:left-1/2 md:after:left-0 after:-translate-x-1/2 md:after:translate-x-0 after:w-16 after:h-[2px] after:bg-[#452F27]">
+          
+          <p class="fade-up font-bold text-center md:text-left text-2xl md:text-3xl mb-16 md:mb-12 relative after:content-[''] after:absolute after:-bottom-5 after:left-1/2 md:after:left-0 after:-translate-x-1/2 md:after:translate-x-0 after:w-16 after:h-[2px] after:bg-[#452F27]">
             一滴のドリップから、<br />ゆるやかな繋がりが広がっていく。
           </p>
-          <div class="text-center md:text-left space-y-4 font-medium text-neutral-700 text-lg md:text-xl md:leading-relaxed relative z-10 font-sans">
+          <div class="fade-up text-center md:text-left space-y-4 font-medium text-neutral-700 text-lg md:text-xl md:leading-relaxed relative z-10 font-sans">
             <p>飲むだけでも、雑談だけでも。<br class="md:hidden" />自由に羽を伸ばせる、最高にラフな空間。</p>
             <p>ふらっと来て自由に過ごせる、<br class="md:hidden" />誰でもウェルカムなコーヒーサークルです！</p>
           </div>
-          <div class="bg-white/90 p-8 md:p-10 rounded-3xl border border-[#452F27]/10 shadow-lg mt-12 md:mt-16 w-full relative z-10">
+
+          <div class="fade-up bg-white/90 p-8 md:p-10 rounded-3xl border border-[#452F27]/10 shadow-lg mt-12 md:mt-16 w-full relative z-10 hover:shadow-xl transition-shadow duration-300">
             <p class="font-bold mb-6 text-xl text-center md:text-left border-b border-[#452F27]/10 pb-4">どんな過ごし方でもOK！</p>
             <ul class="space-y-4 text-neutral-700 font-medium list-none p-0">
               <li class="flex items-start"><span class="mr-3 text-amber-700">☕</span>本格的にコーヒーを淹れてみる！</li>
-              <li class="flex items-start"><span class="mr-3 text-amber-700">🤤</span>誰かが淹れた極上の一杯をおおいしく飲む！</li>
+              <li class="flex items-start"><span class="mr-3 text-amber-700">🤤</span>誰かが淹れた極上の一杯をおいしく飲む！</li>
               <li class="flex items-start"><span class="mr-3 text-amber-700">🎲</span>ボドゲやおしゃべりでみんなと盛り上がる！</li>
               <li class="flex items-start"><span class="mr-3 text-amber-700">💻</span>隅っこで課題や勉強をする！（出入り自由！）</li>
             </ul>
           </div>
-          <div class="text-center md:text-left pt-12 space-y-3">
+
+          <div class="fade-up text-center md:text-left pt-12 space-y-3">
             <p class="text-lg font-bold">コーヒー初心者・苦手な方でも大歓迎！</p>
             <p class="text-sm md:text-base text-neutral-500 font-medium font-sans">
               実はコーヒーが飲めないメンバーもいます！<br />（お菓子を食べたり、雑談目的でも全然OK！）<br />
               「苦い」だけじゃない！紅茶みたいにフルーティーな甘みのあるコーヒーを楽しめます！
             </p>
           </div>
-          <div class="pt-16 md:pt-24 border-t border-[#452F27]/10 mt-16 md:mt-24 w-full">
+
+          <div class="fade-up pt-16 md:pt-24 mt-12 w-full">
+            <div class="flex items-center justify-between mb-8 border-b border-[#452F27]/10 pb-4">
+              <h2 class="font-bold text-2xl font-['Noto_Serif_JP',serif] text-[#452F27]">Latest News</h2>
+              <a href="/news" class="text-sm font-bold tracking-widest uppercase hover:text-amber-800 transition-colors">View All →</a>
+            </div>
+            <a href="/news" class="block group bg-white/50 p-6 rounded-2xl border border-[#452F27]/10 hover:bg-[#452F27] hover:text-white transition-all duration-300">
+              <span class="text-xs font-bold tracking-widest uppercase opacity-70 mb-2 block font-sans">2026.03.19</span>
+              <h3 class="font-bold text-lg font-['Noto_Serif_JP',serif]">2026年度 新歓特設サイトを公開しました！</h3>
+            </a>
+          </div>
+
+          <div class="fade-up pt-16 mt-8 w-full">
+            <h2 class="font-bold text-xl mb-6 font-['Noto_Serif_JP',serif] text-[#452F27]">Explore</h2>
+            <div class="grid grid-cols-2 gap-4">
+              <a href="/about" class="flex flex-col items-center justify-center p-6 bg-white border border-[#452F27]/10 rounded-2xl hover:border-[#452F27] hover:shadow-md transition-all group">
+                <span class="text-2xl mb-2 group-hover:scale-110 transition-transform">📖</span>
+                <span class="font-bold text-sm tracking-widest uppercase text-[#452F27]">About</span>
+              </a>
+              <a href="/member" class="flex flex-col items-center justify-center p-6 bg-white border border-[#452F27]/10 rounded-2xl hover:border-[#452F27] hover:shadow-md transition-all group">
+                <span class="text-2xl mb-2 group-hover:scale-110 transition-transform">👥</span>
+                <span class="font-bold text-sm tracking-widest uppercase text-[#452F27]">Member</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="fade-up pt-16 md:pt-24 mt-16 md:mt-24 w-full">
             <p class="text-center md:text-left font-bold text-xl mb-8 font-['Noto_Serif_JP',serif] tracking-widest text-[#452F27]">各種SNSはこちら！</p>
             <div class="flex flex-col sm:flex-row flex-wrap justify-center md:justify-start gap-4">
               <a href="https://www.instagram.com/kagurazaka.coffee?igsh=Z2NybDl4cXBhOTNv" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full sm:w-56 px-6 py-3 bg-white text-[#452F27] border border-[#452F27]/20 rounded-full hover:bg-[#452F27] hover:text-white transition-all duration-300 shadow-sm group">
@@ -64,6 +97,7 @@ import Layout from '../layouts/Layout.astro';
               </a>
             </div>
           </div>
+
         </div>
       </div>
     </div>
@@ -71,13 +105,21 @@ import Layout from '../layouts/Layout.astro';
   
   <script>
     import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    
+    // ScrollTriggerを登録
+    gsap.registerPlugin(ScrollTrigger);
+
     document.addEventListener('astro:page-load', () => {
+      // 1. オープニングアニメーション
       const openingScreen = document.getElementById("opening-screen");
       const openingTextWrap = document.getElementById("opening-text-wrap");
+      
       if (openingScreen && openingTextWrap) {
         gsap.set(openingScreen, { yPercent: 0, display: "flex" });
         gsap.set(openingTextWrap, { opacity: 0 });
         gsap.set("body", { overflow: "hidden" });
+        
         const tl = gsap.timeline();
         tl.to(openingTextWrap, { opacity: 1, duration: 1.5, ease: "power2.out" })
           .to(openingTextWrap, { opacity: 0, duration: 1, delay: 1.2 })
@@ -85,6 +127,25 @@ import Layout from '../layouts/Layout.astro';
           .set(openingScreen, { display: "none" })
           .set("body", { overflow: "auto" });
       }
+
+      // 2. スクロールアニメーション（.fade-up を付けた要素を下からフワッと出す）
+      const fadeElements = document.querySelectorAll('.fade-up');
+      fadeElements.forEach((el) => {
+        gsap.fromTo(el, 
+          { opacity: 0, y: 40 }, 
+          { 
+            opacity: 1, 
+            y: 0, 
+            duration: 1, 
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 85%", // 画面の85%の高さに来たら発火
+              toggleActions: "play none none none"
+            }
+          }
+        );
+      });
     });
   </script>
 </Layout>
