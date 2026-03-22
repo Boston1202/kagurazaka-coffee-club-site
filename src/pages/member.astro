@@ -2,7 +2,19 @@
 // src/pages/member.astro
 import Layout from '../layouts/Layout.astro';
 
-// 3年生幹部データ（最新の趣味・珈琲データに更新済み）
+// 飲み物に対応するカラーコードの定義
+const drinkColors: Record<string, string> = {
+  "黒豆": "#2B1B17",
+  "マンデリン": "#4B3621",
+  "ラテアート": "radial-gradient(circle, #E3D5C1 10%, #6F4E37 80%)",
+  "エチオピア": "#7B3F00",
+  "キャラメルマキアート": "#C68E17",
+  "ソフトドリンク": "#FFA500",
+  "味噌汁": "#8B6D5C",
+  "抹茶": "#4F7942",
+};
+
+// 3年生幹部データ
 const seniors = [
   { role: "代表", name: "I.T", dept: "理学部第一部", coffee: "黒豆", hobby: "数学" },
   { role: "副代表", name: "T.N", dept: "理学部第二部", coffee: "マンデリン", hobby: "読書" },
@@ -18,17 +30,73 @@ const juniors = [
   { role: "会計補佐", name: "Y.K", dept: "理学部第一部", coffee: "味噌汁", hobby: "推し活" },
   { role: "会計補佐", name: "Y.K,R", dept: "経営学部", coffee: "抹茶", hobby: "J-Rock" },
 ];
+
+// 色を取得するヘルパー
+const getDrinkStyle = (drink: string) => {
+  const style = drinkColors[drink] || "#452F27";
+  return style.includes("gradient") ? `background: ${style}` : `background-color: ${style}`;
+};
 ---
 
 <Layout title="Member">
-  
+  <style>
+    .flip-container {
+      perspective: 1000px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    
+    /* JavaScriptで追加する.flippedクラスで回転を制御 */
+    .member-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 50%;
+    }
+    .flip-front {
+      z-index: 2;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      display: flex;
+      items-center: center;
+      justify-content: center;
+      border: 4px solid #fff;
+      box-shadow: inset 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    /* ★ Favoriteの文字切り替え用CSS ★ */
+    .favorite-real {
+      display: none;
+    }
+    .member-card.flipped .favorite-secret {
+      display: none;
+    }
+    .member-card.flipped .favorite-real {
+      display: inline;
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(2px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
   <section class="w-full pt-24 pb-32 px-6 md:px-12 lg:px-20 overflow-hidden">
     <div class="max-w-5xl mx-auto text-center flex flex-col items-center">
       <p class="text-sm uppercase tracking-[0.5em] text-[#452F27]/60 font-light mb-4 fade-in">Our Community</p>
-      
-      <h1 class="text-4xl md:text-6xl font-bold text-[#452F27] font-['Noto_Serif_JP',serif] leading-tight fade-in">
-        Member<br class="md:hidden" />
-      </h1>
+      <h1 class="text-4xl md:text-6xl font-bold text-[#452F27] font-['Noto_Serif_JP',serif] leading-tight fade-in">Member</h1>
 
       <div class="mt-20 flex justify-center fade-in">
         <div class="inline-flex items-baseline gap-2 bg-[#452F27] text-[#E3D5C1] px-10 py-5 sm:px-16 sm:py-8 rounded-full shadow-lg transition-transform hover:scale-105">
@@ -37,8 +105,8 @@ const juniors = [
         </div>
       </div>
 
-      <p class="mt-16 text-neutral-600 max-w-xl mx-auto leading-loose fade-in font-sans">
-        2025年度、神楽坂珈琲会には2025年時点で150名を超えるメンバーが在籍しています。<br/>
+      <p class="mt-16 text-neutral-600 max-w-xl mx-auto leading-loose fade-in font-sans text-center">
+        2025年度現在、神楽坂珈琲会には150名を超えるメンバーが在籍しています。<br/>
         多種多様な仲間たちが、それぞれのスタイルでコーヒーライフを満喫しています。
       </p>
     </div>
@@ -50,24 +118,32 @@ const juniors = [
 
       <div class="mb-24">
         <h3 class="text-xl font-bold text-[#452F27]/60 font-['Poppins',sans-serif] tracking-widest mb-10 fade-in border-l-4 border-[#452F27] pl-4">3rd Year</h3>
-        
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           {seniors.map((member, index) => (
             <div class:list={[
-              "bg-white/60 backdrop-blur-sm p-6 rounded-2xl border border-[#452F27]/10 flex items-center gap-6 shadow-sm hover:shadow-md transition-shadow fade-in",
-              {
-                // 代表(index:0)だけPC版で2列ぶち抜きの中央に配置
-                "md:col-span-2 md:w-[calc(50%-12px)] md:mx-auto": index === 0
-              }
+              "member-card bg-white/60 backdrop-blur-sm p-6 rounded-2xl border border-[#452F27]/10 flex items-center gap-6 shadow-sm hover:shadow-md transition-all duration-300 fade-in group cursor-default",
+              { "md:col-span-2 md:w-[calc(50%-12px)] md:mx-auto": index === 0 }
             ]}>
-              <div class="w-20 h-20 md:w-24 md:h-24 bg-[#E3D5C1] rounded-full flex items-center justify-center shadow-inner overflow-hidden flex-shrink-0">
-                <span class="text-5xl opacity-40">👤</span>
+              <div class="flip-container w-20 h-20 md:w-24 md:h-24 flex-shrink-0">
+                <div class="flip-inner">
+                  <div class="flip-front bg-[#E3D5C1] flex items-center justify-center shadow-inner">
+                    <span class="text-4xl md:text-5xl opacity-20">☕</span>
+                  </div>
+                  <div class="flip-back overflow-hidden" style={getDrinkStyle(member.coffee)}>
+                    <div class="absolute inset-0 bg-gradient-to-tr from-black/20 to-transparent"></div>
+                  </div>
+                </div>
               </div>
+
               <div class="flex-1">
                 <p class="text-xs font-bold text-amber-800 tracking-tighter mb-1 uppercase font-sans">{member.role} / {member.dept}</p>
                 <p class="text-xl font-bold text-[#452F27] font-['Noto_Serif_JP',serif] mb-2">{member.name}</p>
                 <div class="text-[11px] md:text-xs text-neutral-500 font-medium space-y-1 font-sans">
-                  <p><span class="opacity-50">Favorite:</span> {member.coffee}</p>
+                  <p>
+                    <span class="opacity-50">Favorite:</span> 
+                    <span class="favorite-secret text-[#452F27] font-bold tracking-widest ml-1">??</span>
+                    <span class="favorite-real text-[#452F27] font-bold ml-1">{member.coffee}</span>
+                  </p>
                   <p><span class="opacity-50">Hobby:</span> {member.hobby}</p>
                 </div>
               </div>
@@ -80,15 +156,26 @@ const juniors = [
         <h3 class="text-xl font-bold text-[#452F27]/60 font-['Poppins',sans-serif] tracking-widest mb-10 fade-in border-l-4 border-[#452F27] pl-4">2nd Year</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           {juniors.map((member) => (
-            <div class="bg-white/60 backdrop-blur-sm p-6 rounded-2xl border border-[#452F27]/10 flex items-center gap-6 shadow-sm hover:shadow-md transition-shadow fade-in">
-              <div class="w-20 h-20 md:w-24 md:h-24 bg-[#E3D5C1] rounded-full flex items-center justify-center shadow-inner overflow-hidden flex-shrink-0">
-                <span class="text-5xl opacity-40">👤</span>
+            <div class="member-card bg-white/60 backdrop-blur-sm p-6 rounded-2xl border border-[#452F27]/10 flex items-center gap-6 shadow-sm hover:shadow-md transition-all duration-300 fade-in group cursor-default">
+              <div class="flip-container w-20 h-20 md:w-24 md:h-24 flex-shrink-0">
+                <div class="flip-inner">
+                  <div class="flip-front bg-[#E3D5C1] flex items-center justify-center shadow-inner">
+                    <span class="text-4xl md:text-5xl opacity-20">☕</span>
+                  </div>
+                  <div class="flip-back overflow-hidden" style={getDrinkStyle(member.coffee)}>
+                    <div class="absolute inset-0 bg-gradient-to-tr from-black/20 to-transparent"></div>
+                  </div>
+                </div>
               </div>
               <div class="flex-1">
                 <p class="text-xs font-bold text-amber-800 tracking-tighter mb-1 uppercase font-sans">{member.role} / {member.dept}</p>
                 <p class="text-xl font-bold text-[#452F27] font-['Noto_Serif_JP',serif] mb-2">{member.name}</p>
                 <div class="text-[11px] md:text-xs text-neutral-500 font-medium space-y-1 font-sans">
-                  <p><span class="opacity-50">Favorite:</span> {member.coffee}</p>
+                  <p>
+                    <span class="opacity-50">Favorite:</span> 
+                    <span class="favorite-secret text-[#452F27] font-bold tracking-widest ml-1">??</span>
+                    <span class="favorite-real text-[#452F27] font-bold ml-1">{member.coffee}</span>
+                  </p>
                   <p><span class="opacity-50">Hobby:</span> {member.hobby}</p>
                 </div>
               </div>
@@ -105,27 +192,55 @@ const juniors = [
   gsap.registerPlugin(ScrollTrigger);
 
   document.addEventListener('astro:page-load', () => {
-    // --- 既存のフェードインアニメーションなどがあればその下に ---
+    // フェードインアニメーション
+    const fadeElements = document.querySelectorAll('.fade-in');
+    fadeElements.forEach((el) => {
+      gsap.fromTo(el, 
+        { opacity: 0, y: 30 },
+        { 
+          opacity: 1, 
+          y: 0, 
+          duration: 1, 
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            toggleActions: "play none none none"
+          }
+        }
+      );
+    });
 
-    // カウントアップ演出
+    // カウントアップ
     const countElement = document.getElementById("count-up");
     if (countElement) {
       gsap.to({ count: 0 }, {
-        count: 150, // 目標人数
-        duration: 2.5, // 2.5秒かけてカウント
-        ease: "power4.out", // 最後にかけてゆっくりになる心地よい動き
+        count: 150,
+        duration: 2.5,
+        ease: "power4.out",
         scrollTrigger: {
           trigger: countElement,
-          start: "top 90%", // 画面の下から10%のところで見えたら開始
+          start: "top 90%",
           toggleActions: "play none none none"
         },
         onUpdate: function () {
-          // 進行中の数字を整数にして表示
           countElement.innerText = Math.floor(this.targets()[0].count).toString();
         }
       });
     }
+
+    // ★★★ エラー解消：アロー関数と変数cardを使う ★★★
+    const memberCards = document.querySelectorAll('.member-card');
+    memberCards.forEach(card => {
+      // PC: マウスが乗ったら
+      card.addEventListener('mouseenter', () => {
+        card.classList.add('flipped');
+      });
+      // モバイル: タップしたら
+      card.addEventListener('touchstart', () => {
+        card.classList.add('flipped');
+      });
+    });
   });
 </script>
-
 </Layout>

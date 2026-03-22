@@ -2,23 +2,41 @@
 // src/pages/schedule.astro
 import Layout from '../layouts/Layout.astro';
 
-// 新歓期間の予定データ
+// ★ 【整理】ユーザーのご指示通り、アイコンと画像をカテゴリーごとに統一しました
 const welcomeSchedule = [
-  { date: "4/12", day: "日", title: "課外活動ガイダンス", icon: "📢" },
-  { date: "4/14", day: "火", title: "通常活動", icon: "☕" },
-  { date: "4/15", day: "水", title: "コーヒー飲み比べ", icon: "🧪" },
-  { date: "4/16", day: "木", title: "コーヒーに合うお菓子", icon: "🍪" },
-  { date: "4/21", day: "火", title: "コーヒーに合うお菓子", icon: "🍩" },
-  { date: "4/22", day: "水", title: "通常活動", icon: "☕" },
-  { date: "4/23", day: "木", title: "コーヒー飲み比べ", icon: "👅" },
-  { date: "4/28", day: "火", title: "コーヒー飲み比べ", icon: "✨" },
-  { date: "4/29", day: "水", title: "コーヒーに合うお菓子", icon: "🧁" },
-  { date: "4/30", day: "木", title: "通常活動", icon: "☕" },
+  // 1. 課外活動ガイダンス系（📢 / 4/12の画像）
+  { date: "4/12", day: "日", title: "課外活動ガイダンス", icon: "📢", img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1600&auto=format&fit=crop" },
+  
+  // 2. 通常活動系（☕ / 4/21の画像）
+  { date: "4/14", day: "火", title: "通常活動", icon: "☕", img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1600&auto=format&fit=crop" },
+  
+  // 3. コーヒー飲み比べ系（👅 / 4/23の画像）
+  { date: "4/15", day: "水", title: "コーヒー飲み比べ", icon: "👅", img: "https://images.unsplash.com/photo-1611162458324-aae1eb4129a4?q=80&w=1600&auto=format&fit=crop" },
+  
+  // 4. コーヒーに合うお菓子系（🍪 / 4/16の画像）
+  { date: "4/16", day: "木", title: "コーヒーに合うお菓子", icon: "🍪", img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?q=80&w=1600&auto=format&fit=crop" },
+  
+  // 4. コーヒーに合うお菓子系
+  { date: "4/21", day: "火", title: "コーヒーに合うお菓子", icon: "🍪", img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?q=80&w=1600&auto=format&fit=crop" },
+  
+  // 2. 通常活動系
+  { date: "4/22", day: "水", title: "通常活動", icon: "☕", img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1600&auto=format&fit=crop" },
+  
+  // 3. コーヒー飲み比べ系
+  { date: "4/23", day: "木", title: "コーヒー飲み比べ", icon: "👅", img: "https://images.unsplash.com/photo-1611162458324-aae1eb4129a4?q=80&w=1600&auto=format&fit=crop" },
+  
+  // 3. コーヒー飲み比べ系
+  { date: "4/28", day: "火", title: "コーヒー飲み比べ", icon: "👅", img: "https://images.unsplash.com/photo-1611162458324-aae1eb4129a4?q=80&w=1600&auto=format&fit=crop" },
+  
+  // 4. コーヒーに合うお菓子系
+  { date: "4/29", day: "水", title: "コーヒーに合うお菓子", icon: "🍪", img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?q=80&w=1600&auto=format&fit=crop" },
+  
+  // 2. 通常活動系
+  { date: "4/30", day: "木", title: "通常活動", icon: "☕", img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1600&auto=format&fit=crop" },
 ];
 
-// 年間予定データ
+// 年間予定データ（変更なし）
 const yearlyPlans = [
-  // 【修正】5月のイベントにボドゲ大会を追加しました
   { month: "5月", events: ["カフェ巡りを開催予定", "BBQを開催予定", "ボドゲ大会を開催予定"], bg: "bg-orange-50" },
   { month: "6月", events: ["第3回 KBCを開催予定"], bg: "bg-blue-50" },
   { month: "8月", events: ["カフェ巡りを開催予定", "夏合宿を開催予定"], bg: "bg-yellow-50" },
@@ -41,31 +59,50 @@ const yearlyPlans = [
     </div>
   </section>
 
-  <section class="py-20 px-6 md:px-12 lg:px-20 border-t border-[#452F27]/5">
-    <div class="max-w-4xl mx-auto">
+  <section id="hover-section" class="relative w-full py-20 border-t border-[#452F27]/10 transition-colors duration-500">
+    
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+      {welcomeSchedule.map((item, i) => (
+        <div class="bg-img-wrap absolute inset-0 opacity-0" data-index={i}>
+          <div class="absolute inset-0 bg-black/50 z-10 transition-opacity duration-300"></div>
+          <img src={item.img} alt={item.title} class="w-full h-full object-cover scale-110" />
+        </div>
+      ))}
+    </div>
+
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-4 md:px-8">
       <div class="flex items-center gap-4 mb-12 fade-in">
-        <h2 class="text-2xl md:text-3xl font-bold text-[#452F27] font-['Noto_Serif_JP',serif]">新歓活動</h2>
-        <span class="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full uppercase tracking-widest">Welcome Days</span>
+        <h2 id="section-title" class="text-2xl md:text-3xl font-bold text-[#452F27] font-['Noto_Serif_JP',serif] transition-colors duration-300">新歓活動</h2>
+        <span class="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full uppercase tracking-widest border border-transparent">Welcome Days</span>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {welcomeSchedule.map((item) => (
-          <div class="bg-white/80 p-5 rounded-2xl border border-[#452F27]/5 flex items-center gap-5 shadow-sm hover:shadow-md transition-all fade-in group">
-            <div class="text-center border-r border-[#452F27]/10 pr-5">
-              <p class="text-xl font-bold text-[#452F27] font-['Poppins',sans-serif]">{item.date}</p>
-              <p class="text-[10px] font-bold text-neutral-400">({item.day})</p>
+      <div class="flex flex-col border-t border-[#452F27]/20 fade-in">
+        {welcomeSchedule.map((item, i) => (
+          <div class="schedule-row group flex items-center justify-between py-6 md:py-8 border-b border-[#452F27]/20 cursor-pointer transition-all duration-300 hover:pl-4" data-index={i}>
+            
+            <div class="flex items-center gap-6 md:gap-16">
+              <span class="text-3xl md:text-5xl font-['Poppins',sans-serif] font-bold text-[#452F27] group-hover:text-white transition-colors duration-300">
+                {item.date}
+              </span>
+              <div class="flex flex-col md:flex-row md:items-center gap-1 md:gap-6">
+                <span class="text-[10px] md:text-sm font-bold text-neutral-400 group-hover:text-white/70 transition-colors duration-300">({item.day})</span>
+                <span class="text-xl md:text-3xl font-bold font-['Noto_Serif_JP',serif] text-[#452F27] group-hover:text-white transition-colors duration-300">
+                  {item.title}
+                </span>
+              </div>
             </div>
-            <div class="flex items-center gap-3">
-              <span class="text-xl group-hover:scale-120 transition-transform">{item.icon}</span>
-              <p class="font-bold text-[#452F27] font-['Noto_Serif_JP',serif]">{item.title}</p>
+
+            <div class="flex items-center gap-4 md:gap-8">
+              <span class="text-3xl md:text-4xl group-hover:scale-125 group-hover:-rotate-12 transition-transform duration-300 drop-shadow-sm">{item.icon}</span>
+              <span class="hidden md:block text-2xl text-white opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">→</span>
             </div>
+
           </div>
         ))}
       </div>
     </div>
   </section>
-
-  <section class="py-24 bg-[#452F27] text-[#E3D5C1] px-6 md:px-12 lg:px-20">
+  <section class="py-24 bg-[#452F27] text-[#E3D5C1] px-6 md:px-12 lg:px-20 relative z-10">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-20 fade-in">
         <h2 class="text-3xl md:text-4xl font-bold font-['Noto_Serif_JP',serif] mb-4">これからの予定</h2>
@@ -118,6 +155,7 @@ const yearlyPlans = [
     gsap.registerPlugin(ScrollTrigger);
 
     document.addEventListener('astro:page-load', () => {
+      // フェードインアニメーション
       const fadeElements = document.querySelectorAll('.fade-in');
       fadeElements.forEach((el) => {
         gsap.fromTo(el, 
@@ -133,6 +171,44 @@ const yearlyPlans = [
             }
           }
         );
+      });
+
+      // 空間ジャック・アニメーション
+      const rows = document.querySelectorAll('.schedule-row');
+      const bgWraps = document.querySelectorAll('.bg-img-wrap');
+      const sectionTitle = document.getElementById('section-title');
+
+      rows.forEach((row) => {
+        row.addEventListener('mouseenter', () => {
+          // ★ 文字列(String)として取得したあと、数値(Number)に変換してエラーを解消！
+          const indexStr = row.getAttribute('data-index');
+          if (indexStr === null) return;
+          const index = parseInt(indexStr, 10);
+          
+          if (isNaN(index) || !bgWraps[index]) return;
+          
+          gsap.to(bgWraps[index], { opacity: 1, duration: 0.4, ease: "power2.out" });
+          
+          const img = bgWraps[index].querySelector('img');
+          gsap.to(img, { scale: 1, duration: 5, ease: "power2.out", overwrite: "auto" });
+
+          if (sectionTitle) sectionTitle.classList.replace('text-[#452F27]', 'text-white');
+        });
+
+        row.addEventListener('mouseleave', () => {
+          const indexStr = row.getAttribute('data-index');
+          if (indexStr === null) return;
+          const index = parseInt(indexStr, 10);
+          
+          if (isNaN(index) || !bgWraps[index]) return;
+          
+          gsap.to(bgWraps[index], { opacity: 0, duration: 0.4, ease: "power2.out" });
+          
+          const img = bgWraps[index].querySelector('img');
+          gsap.to(img, { scale: 1.1, duration: 0.4, overwrite: "auto" });
+
+          if (sectionTitle) sectionTitle.classList.replace('text-white', 'text-[#452F27]');
+        });
       });
     });
   </script>

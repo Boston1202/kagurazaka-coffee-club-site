@@ -28,10 +28,29 @@ const navLinks = [
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <ClientRouter />
+    
+    <style is:global>
+      :root {
+        --color-coffee: #452F27;
+        --color-coffee-light: #5D4037;
+        --color-bg: #E3D5C1;
+      }
+      html.lenis, html.lenis body { height: auto; }
+      .lenis-smooth { scroll-behavior: auto !important; }
+      .lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+      .lenis-stopped { overflow: hidden; }
+      .lenis-scrolling iframe { pointer-events: none; }
+      body {
+        background-color: var(--color-bg);
+        color: #333;
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        overflow-x: hidden;
+      }
+    </style>
   </head>
   
-  <body class="bg-[#E3D5C1] text-neutral-800 font-['Poppins',sans-serif] m-0 overflow-x-hidden">
-    
+  <body>
     <header id="main-header" class="fixed top-0 left-0 w-full h-16 bg-black text-white z-[100] flex items-center px-4 md:px-10 border-b border-[#452F27] transition-colors duration-300">
       <button id="menu-btn" class="md:hidden w-8 h-6 relative z-[110] cursor-pointer mr-4 flex flex-col justify-between">
         <span class="menu-line w-full h-[2px] bg-white transition-all duration-300"></span>
@@ -61,17 +80,45 @@ const navLinks = [
       <slot />
     </div>
 
-    <div id="pour-overlay" transition:persist class="fixed bottom-0 left-0 w-full h-0 bg-[#452F27] z-[80] overflow-hidden hidden" style="pointer-events: none;">
-      <div class="w-full h-full bg-[#452F27]"></div>
+    <div id="pour-overlay" transition:persist class="fixed bottom-0 left-0 w-full h-0 bg-[#452F27] z-[95] overflow-hidden hidden" style="pointer-events: none;"></div>
+    
+    <div transition:persist id="coffee-svg-wrapper" class="fixed top-16 left-1/2 -translate-x-1/2 w-[80px] md:w-[120px] h-[calc(100vh-64px)] z-[80] opacity-0 pointer-events-none">
+      <svg id="coffee-svg" viewBox="0 0 100 800" preserveAspectRatio="none" class="w-full h-full">
+        <defs>
+          <linearGradient id="coffee-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#331E15" />
+            <stop offset="50%" stop-color="#5D4037" />
+            <stop offset="100%" stop-color="#331E15" />
+          </linearGradient>
+          <filter id="liquid-goo">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur" />
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
+          </filter>
+        </defs>
+        <path id="coffee-path" d="M50,0 Q50,200 50,400 T50,800" fill="none" stroke="url(#coffee-grad)" stroke-width="35" stroke-linecap="round" filter="url(#liquid-goo)" />
+      </svg>
     </div>
+
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
 
     <script>
       import { gsap } from "gsap";
+      import { ScrollTrigger } from "gsap/ScrollTrigger";
+      gsap.registerPlugin(ScrollTrigger);
+
+      let lenis: any;
+      const initLenis = () => {
+        // @ts-ignore
+        lenis = new Lenis({ duration: 1.2, easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+        gsap.ticker.lagSmoothing(0);
+      };
 
       const initMenu = () => {
-        const header = document.getElementById('main-header') as HTMLElement | null;
-        const menuBtn = document.getElementById('menu-btn') as HTMLElement | null;
-        const mobileMenu = document.getElementById('mobile-menu') as HTMLElement | null;
+        const header = document.getElementById('main-header');
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
         const lines = document.querySelectorAll('.menu-line');
         const mobileLinks = document.querySelectorAll('.mobile-link');
         let isMenuOpen = false;
@@ -79,28 +126,26 @@ const navLinks = [
         if (menuBtn && mobileMenu && header && lines.length === 3) {
           menuBtn.onclick = () => {
             isMenuOpen = !isMenuOpen;
-
-            // メニュー自体の表示切替
             gsap.to(mobileMenu, { opacity: isMenuOpen ? 1 : 0, duration: 0.3, pointerEvents: isMenuOpen ? "auto" : "none" });
-
-            // 【修正】メニューが開いている間は、ヘッダー下の「茶色の線」を消す！
             gsap.to(header, { borderBottomColor: isMenuOpen ? "transparent" : "#452F27", duration: 0.3 });
 
-            // 三本線のアニメーション
             if (isMenuOpen) {
               gsap.to(lines[0], { y: 11, rotate: 45, duration: 0.3 });
               gsap.to(lines[1], { opacity: 0, duration: 0.3 });
               gsap.to(lines[2], { y: -11, rotate: -45, duration: 0.3 });
+              lenis?.stop();
             } else {
               gsap.to(lines[0], { y: 0, rotate: 0, duration: 0.3 });
               gsap.to(lines[1], { opacity: 1, duration: 0.3 });
               gsap.to(lines[2], { y: 0, rotate: 0, duration: 0.3 });
+              lenis?.start();
             }
           };
 
           mobileLinks.forEach(link => {
             (link as HTMLElement).onclick = () => {
               isMenuOpen = false;
+              lenis?.start();
               gsap.to(mobileMenu, { opacity: 0, pointerEvents: "none", duration: 0.3 });
               gsap.to(header, { borderBottomColor: "#452F27" });
               gsap.to(lines[0], { y: 0, rotate: 0 });
@@ -111,31 +156,53 @@ const navLinks = [
         }
       };
       
-      document.addEventListener('astro:page-load', initMenu);
+      document.addEventListener('astro:page-load', () => { initLenis(); initMenu(); });
 
       document.addEventListener('astro:before-preparation', (ev) => {
+        if (ev.to.pathname === '/') { lenis?.destroy(); return; }
         const overlay = document.getElementById('pour-overlay');
-        if (!overlay || ev.to.pathname === '/' || ev.to.pathname === ev.from.pathname) return;
+        const svgWrapper = document.getElementById('coffee-svg-wrapper');
+        const path = document.getElementById('coffee-path');
+        
+        if (!overlay || !svgWrapper || !path || ev.to.pathname === ev.from.pathname) return;
 
         const originalLoader = ev.loader;
         ev.loader = async () => {
-          gsap.set(overlay, { display: "block" });
-          // 高さをヘッダーのすぐ下までに指定
-          await gsap.to(overlay, { 
-            height: "calc(100vh - 4rem)", 
-            duration: 0.6, 
-            ease: "power2.inOut" 
-          });
-          await originalLoader();
+          lenis?.stop();
+          const tl = gsap.timeline();
+          gsap.set(path, { strokeDasharray: 1000, strokeDashoffset: 1000, opacity: 1 });
+          const wobbleData = { time: 0, amplitude: 0, strokeWidth: 35 };
+          const updatePath = () => {
+            const numPoints = 20; const height = 800; let d = `M50,0`;
+            for (let i = 1; i <= numPoints; i++) {
+              const y = (i / numPoints) * height;
+              const dx = Math.sin(wobbleData.time + i * 0.5) * wobbleData.amplitude;
+              d += ` L${50 + dx},${y}`; 
+            }
+            path.setAttribute("d", d); 
+            path.setAttribute("stroke-width", (wobbleData.strokeWidth * (1 - (wobbleData.amplitude / 40) * 0.2)).toString());
+          };
+
+          tl.set(overlay, { display: "block", height: "0%" }).set(svgWrapper, { opacity: 1 });
+          tl.to(wobbleData, { amplitude: 15, duration: 1.0, ease: "power2.out", onUpdate: updatePath })
+            .to(path, { strokeDashoffset: 0, duration: 0.8, ease: "power2.in" }, "<")
+            .to(wobbleData, { time: "+=" + (Math.PI * 4), duration: 1.2, ease: "none", onUpdate: updatePath }, "-=0.2")
+            .to(overlay, { height: "calc(100vh - 4rem)", duration: 0.7, ease: "power2.out" }, "-=1.2")
+            .to(path, { opacity: 0, duration: 0.3 }, "-=0.3");
+
+          await tl; await originalLoader(); 
         };
       });
 
       document.addEventListener('astro:after-swap', () => {
         const overlay = document.getElementById('pour-overlay');
+        const svgWrapper = document.getElementById('coffee-svg-wrapper');
         if (overlay && window.getComputedStyle(overlay).display !== "none") {
           gsap.timeline()
             .to(overlay, { height: "0%", duration: 0.6, ease: "power2.inOut", delay: 0.1 })
-            .set(overlay, { display: "none" });
+            .set(overlay, { display: "none" })
+            .set(svgWrapper, { opacity: 0 })
+            .add(() => { lenis?.start(); });
         }
       });
     </script>

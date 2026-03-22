@@ -12,16 +12,56 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </div>
 
-  <main class="w-full px-6 md:px-12 lg:px-20 pt-10 md:pt-0 pb-32">
+  <div id="liquid-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    
+    <div class="parallax-wrap absolute top-[15%] left-[5%]" data-speed="0.2" data-z="1.1" data-x="-30">
+      <div class="float-item w-8 h-8 md:w-12 md:h-12 text-[#452F27] opacity-10 blur-[4px] -rotate-12"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M36.1,19.3 C20.5,27.1 13.5,45.4 20.4,62.1 C27.3,78.8 45.4,86.1 61.1,78.3 C76.7,70.5 83.7,52.2 76.8,35.5 C69.9,18.8 51.7,11.5 36.1,19.3 Z" /><path d="M35,25 Q55,50 40,75" stroke="#E3D5C1" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+    </div>
+    <div class="parallax-wrap absolute top-[60%] right-[15%]" data-speed="0.3" data-z="1.2" data-x="40">
+      <div class="float-item w-10 h-10 md:w-16 md:h-16 text-[#452F27] opacity-15 blur-[3px] rotate-[60deg]"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M36.1,19.3 C20.5,27.1 13.5,45.4 20.4,62.1 C27.3,78.8 45.4,86.1 61.1,78.3 C76.7,70.5 83.7,52.2 76.8,35.5 C69.9,18.8 51.7,11.5 36.1,19.3 Z" /><path d="M35,25 Q55,50 40,75" stroke="#E3D5C1" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+    </div>
+    <div class="parallax-wrap absolute top-[80%] right-[35%]" data-speed="0.25" data-z="1.15" data-x="-20">
+      <div class="float-item w-6 h-6 text-[#452F27] opacity-10 blur-[5px] rotate-[-45deg]"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M36.1,19.3 C20.5,27.1 13.5,45.4 20.4,62.1 C27.3,78.8 45.4,86.1 61.1,78.3 C76.7,70.5 83.7,52.2 76.8,35.5 C69.9,18.8 51.7,11.5 36.1,19.3 Z" /><path d="M35,25 Q55,50 40,75" stroke="#E3D5C1" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+    </div>
+
+    <div class="parallax-wrap absolute top-[10%] left-[0%]" data-speed="0.6" data-z="1.5" data-x="-80">
+      <div class="float-item w-[60vw] h-[60vw] md:w-[40vw] md:h-[40vw] bg-white/30 rounded-full blur-[80px]"></div>
+    </div>
+    <div class="parallax-wrap absolute top-[50%] right-[-10%]" data-speed="0.8" data-z="1.8" data-x="120">
+      <div class="float-item w-[70vw] h-[70vw] md:w-[50vw] md:h-[50vw] bg-white/20 rounded-full blur-[100px]"></div>
+    </div>
+
+    <div class="parallax-wrap absolute top-[35%] left-[20%]" data-speed="1.0" data-z="2.1" data-x="-70">
+      <div class="float-item w-16 h-16 md:w-24 md:h-24 text-[#452F27] opacity-20 blur-[2px] -rotate-[30deg]"><svg viewBox="0 0 100 100" fill="currentColor" class="w-full h-full drop-shadow-xl"><path d="M36.1,19.3 C20.5,27.1 13.5,45.4 20.4,62.1 C27.3,78.8 45.4,86.1 61.1,78.3 C76.7,70.5 83.7,52.2 76.8,35.5 C69.9,18.8 51.7,11.5 36.1,19.3 Z" /><path d="M35,25 Q55,50 40,75" stroke="#E3D5C1" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+    </div>
+    <div class="parallax-wrap absolute top-[70%] left-[30%]" data-speed="1.2" data-z="2.3" data-x="90">
+      <div class="float-item w-14 h-14 md:w-20 md:h-20 text-[#452F27] opacity-25 blur-[1px] rotate-90"><svg viewBox="0 0 100 100" fill="currentColor" class="w-full h-full drop-shadow-xl"><path d="M36.1,19.3 C20.5,27.1 13.5,45.4 20.4,62.1 C27.3,78.8 45.4,86.1 61.1,78.3 C76.7,70.5 83.7,52.2 76.8,35.5 C69.9,18.8 51.7,11.5 36.1,19.3 Z" /><path d="M35,25 Q55,50 40,75" stroke="#E3D5C1" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+    </div>
+
+    <div class="parallax-wrap absolute top-[25%] right-[5%]" data-speed="2.2" data-z="3.5" data-x="250">
+      <div class="float-item w-32 h-32 md:w-48 md:h-48 text-[#452F27] opacity-30 blur-[10px] rotate-[15deg]"><svg viewBox="0 0 100 100" fill="currentColor" class="w-full h-full"><path d="M36.1,19.3 C20.5,27.1 13.5,45.4 20.4,62.1 C27.3,78.8 45.4,86.1 61.1,78.3 C76.7,70.5 83.7,52.2 76.8,35.5 C69.9,18.8 51.7,11.5 36.1,19.3 Z" /><path d="M35,25 Q55,50 40,75" stroke="#E3D5C1" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+    </div>
+    <div class="parallax-wrap absolute top-[75%] left-[5%]" data-speed="3.0" data-z="4.5" data-x="-350">
+      <div class="float-item w-40 h-40 md:w-56 md:h-56 text-[#452F27] opacity-25 blur-[15px] -rotate-[60deg]"><svg viewBox="0 0 100 100" fill="currentColor" class="w-full h-full"><path d="M36.1,19.3 C20.5,27.1 13.5,45.4 20.4,62.1 C27.3,78.8 45.4,86.1 61.1,78.3 C76.7,70.5 83.7,52.2 76.8,35.5 C69.9,18.8 51.7,11.5 36.1,19.3 Z" /><path d="M35,25 Q55,50 40,75" stroke="#E3D5C1" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+    </div>
+    <div class="parallax-wrap absolute top-[10%] right-[25%]" data-speed="2.8" data-z="4.0" data-x="180">
+      <div class="float-item w-24 h-24 text-[#452F27] opacity-20 blur-[12px] rotate-[-10deg]"><svg viewBox="0 0 100 100" fill="currentColor" class="w-full h-full"><path d="M36.1,19.3 C20.5,27.1 13.5,45.4 20.4,62.1 C27.3,78.8 45.4,86.1 61.1,78.3 C76.7,70.5 83.7,52.2 76.8,35.5 C69.9,18.8 51.7,11.5 36.1,19.3 Z" /><path d="M35,25 Q55,50 40,75" stroke="#E3D5C1" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+    </div>
+  </div>
+  <main class="w-full px-6 md:px-12 lg:px-20 pt-10 md:pt-0 pb-32 relative z-10">
     <div class="w-full max-w-7xl mx-auto flex flex-col md:flex-row md:items-start gap-12 lg:gap-24 relative">
       
-      <div class="w-full md:w-5/12 h-auto md:h-[calc(100vh-64px)] md:sticky md:top-16 flex items-center justify-center md:items-center order-1 pb-16 md:pb-0 z-10 transition-all duration-500">
-        <div class="w-64 h-64 md:w-80 md:h-80 lg:w-[420px] lg:h-[420px] bg-white rounded-full flex items-center justify-center shadow-2xl border-4 border-[#452F27]/10 overflow-hidden p-4">
-          <img src="/KCClogo.PNG" alt="神楽坂珈琲会アイコン" class="w-full h-full object-contain" />
+      <div class="w-full md:w-5/12 h-auto md:h-[calc(100vh-64px)] md:sticky md:top-16 flex items-center justify-center md:items-center order-1 pb-16 md:pb-0 z-20 transition-all duration-500">
+        <div id="tilt-wrapper" class="relative group" style="perspective: 1200px;">
+          <div id="tilt-target" class="w-64 h-64 md:w-80 md:h-80 lg:w-[420px] lg:h-[420px] bg-white rounded-full flex items-center justify-center shadow-2xl border-4 border-[#452F27]/10 overflow-hidden p-4 relative" style="transform-style: preserve-3d; will-change: transform;">
+            <img src="/KCClogo.PNG" alt="神楽坂珈琲会アイコン" class="w-full h-full object-contain pointer-events-none relative z-10" />
+            <div id="glare-effect" class="absolute top-[-50%] left-[-50%] w-[200%] h-[200%] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20 mix-blend-overlay" style="background: radial-gradient(circle at center, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 60%);"></div>
+          </div>
+          <div class="absolute inset-0 bg-[#452F27]/10 rounded-full blur-2xl -z-10 group-hover:bg-[#452F27]/20 transition-colors duration-500"></div>
         </div>
       </div>
 
-      <div class="w-full md:w-7/12 flex flex-col md:items-center order-2">
+      <div class="w-full md:w-7/12 flex flex-col md:items-center order-2 relative z-20">
         
         <div class="w-full md:h-[calc(100vh-64px)] flex flex-col justify-center items-center md:items-start pt-8 md:pt-0 pb-16 md:pb-0 relative z-10">
           <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-[#452F27] font-['Noto_Serif_JP',serif] leading-tight tracking-tight relative z-10">
@@ -32,6 +72,24 @@ import Layout from '../layouts/Layout.astro';
 
         <div class="w-full text-[#452F27] leading-[2.2] tracking-wider font-['Noto_Serif_JP',serif] relative z-10 pb-24 md:pb-32">
           
+          <div class="ink-reveal-container w-full aspect-video md:aspect-[21/9] relative mb-16 rounded-3xl overflow-hidden shadow-2xl border-4 border-white/50 bg-[#E3D5C1]">
+            <svg viewBox="0 0 1000 500" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <filter id="ink-bleed" x="-50%" y="-50%" width="200%" height="200%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="4" result="noise" />
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+                  <feGaussianBlur in="displaced" stdDeviation="8" result="blurred" />
+                  <feColorMatrix in="blurred" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 25 -10" />
+                </filter>
+                <mask id="ink-mask">
+                  <rect width="100%" height="100%" fill="black" />
+                  <circle id="ink-circle" cx="500" cy="250" r="0" fill="white" filter="url(#ink-bleed)" />
+                </mask>
+              </defs>
+              <image href="/coffee-activity1.JPG" width="1000" height="500" preserveAspectRatio="xMidYMid slice" mask="url(#ink-mask)" />
+            </svg>
+          </div>
+
           <p class="fade-up font-bold text-center md:text-left text-2xl md:text-3xl mb-16 md:mb-12 relative after:content-[''] after:absolute after:-bottom-5 after:left-1/2 md:after:left-0 after:-translate-x-1/2 md:after:translate-x-0 after:w-16 after:h-[2px] after:bg-[#452F27]">
             一滴のドリップから、<br />ゆるやかな繋がりが広がっていく。
           </p>
@@ -40,7 +98,7 @@ import Layout from '../layouts/Layout.astro';
             <p>ふらっと来て自由に過ごせる、<br class="md:hidden" />誰でもウェルカムなコーヒーサークルです！</p>
           </div>
 
-          <div class="fade-up bg-white/90 p-8 md:p-10 rounded-3xl border border-[#452F27]/10 shadow-lg mt-12 md:mt-16 w-full relative z-10 hover:shadow-xl transition-shadow duration-300">
+          <div class="fade-up bg-white/90 p-8 md:p-10 rounded-3xl border border-[#452F27]/10 shadow-lg mt-12 md:mt-16 w-full relative z-10 hover:shadow-xl transition-shadow duration-300 backdrop-blur-sm">
             <p class="font-bold mb-6 text-xl text-center md:text-left border-b border-[#452F27]/10 pb-4">どんな過ごし方でもOK！</p>
             <ul class="space-y-4 text-neutral-700 font-medium list-none p-0">
               <li class="flex items-start"><span class="mr-3 text-amber-700">☕</span>本格的にコーヒーを淹れてみる！</li>
@@ -50,33 +108,14 @@ import Layout from '../layouts/Layout.astro';
             </ul>
           </div>
 
-          <div class="fade-up text-center md:text-left pt-12 space-y-3">
-            <p class="text-lg font-bold">コーヒー初心者・苦手な方でも大歓迎！</p>
-            <p class="text-sm md:text-base text-neutral-500 font-medium font-sans">
-              実はコーヒーが飲めないメンバーもいます！<br />（お菓子を食べたり、雑談目的でも全然OK！）<br />
-              「苦い」だけじゃない！紅茶みたいにフルーティーな甘みのあるコーヒーを楽しめます！
-            </p>
-          </div>
-
-          <div class="fade-up pt-16 md:pt-24 mt-12 w-full">
-            <div class="flex items-center justify-between mb-8 border-b border-[#452F27]/10 pb-4">
-              <h2 class="font-bold text-2xl font-['Noto_Serif_JP',serif] text-[#452F27]">Latest News</h2>
-              <a href="/news" class="text-sm font-bold tracking-widest uppercase hover:text-amber-800 transition-colors">View All →</a>
-            </div>
-            <a href="/news" class="block group bg-white/50 p-6 rounded-2xl border border-[#452F27]/10 hover:bg-[#452F27] hover:text-white transition-all duration-300">
-              <span class="text-xs font-bold tracking-widest uppercase opacity-70 mb-2 block font-sans">2026.03.19</span>
-              <h3 class="font-bold text-lg font-['Noto_Serif_JP',serif]">2026年度 新歓特設サイトを公開しました！</h3>
-            </a>
-          </div>
-
           <div class="fade-up pt-16 mt-8 w-full">
             <h2 class="font-bold text-xl mb-6 font-['Noto_Serif_JP',serif] text-[#452F27]">Explore</h2>
             <div class="grid grid-cols-2 gap-4">
-              <a href="/about" class="flex flex-col items-center justify-center p-6 bg-white border border-[#452F27]/10 rounded-2xl hover:border-[#452F27] hover:shadow-md transition-all group">
+              <a href="/about" class="flex flex-col items-center justify-center p-6 bg-white border border-[#452F27]/10 rounded-2xl hover:border-[#452F27] hover:shadow-md transition-all group backdrop-blur-sm">
                 <span class="text-2xl mb-2 group-hover:scale-110 transition-transform">📖</span>
                 <span class="font-bold text-sm tracking-widest uppercase text-[#452F27]">About</span>
               </a>
-              <a href="/member" class="flex flex-col items-center justify-center p-6 bg-white border border-[#452F27]/10 rounded-2xl hover:border-[#452F27] hover:shadow-md transition-all group">
+              <a href="/member" class="flex flex-col items-center justify-center p-6 bg-white border border-[#452F27]/10 rounded-2xl hover:border-[#452F27] hover:shadow-md transition-all group backdrop-blur-sm">
                 <span class="text-2xl mb-2 group-hover:scale-110 transition-transform">👥</span>
                 <span class="font-bold text-sm tracking-widest uppercase text-[#452F27]">Member</span>
               </a>
@@ -107,19 +146,16 @@ import Layout from '../layouts/Layout.astro';
     import { gsap } from "gsap";
     import { ScrollTrigger } from "gsap/ScrollTrigger";
     
-    // ScrollTriggerを登録
     gsap.registerPlugin(ScrollTrigger);
 
     document.addEventListener('astro:page-load', () => {
-      // 1. オープニングアニメーション
+      // オープニングアニメーション
       const openingScreen = document.getElementById("opening-screen");
       const openingTextWrap = document.getElementById("opening-text-wrap");
-      
       if (openingScreen && openingTextWrap) {
         gsap.set(openingScreen, { yPercent: 0, display: "flex" });
         gsap.set(openingTextWrap, { opacity: 0 });
         gsap.set("body", { overflow: "hidden" });
-        
         const tl = gsap.timeline();
         tl.to(openingTextWrap, { opacity: 1, duration: 1.5, ease: "power2.out" })
           .to(openingTextWrap, { opacity: 0, duration: 1, delay: 1.2 })
@@ -128,24 +164,67 @@ import Layout from '../layouts/Layout.astro';
           .set("body", { overflow: "auto" });
       }
 
-      // 2. スクロールアニメーション（.fade-up を付けた要素を下からフワッと出す）
+      // 文字のフェードアップ
       const fadeElements = document.querySelectorAll('.fade-up');
       fadeElements.forEach((el) => {
-        gsap.fromTo(el, 
-          { opacity: 0, y: 40 }, 
-          { 
-            opacity: 1, 
-            y: 0, 
-            duration: 1, 
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 85%", // 画面の85%の高さに来たら発火
-              toggleActions: "play none none none"
-            }
-          }
-        );
+        gsap.fromTo(el, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none none" }});
       });
+
+      // 染みリビール
+      const inkCircle = document.getElementById('ink-circle');
+      if (inkCircle) {
+        gsap.to(inkCircle, { attr: { r: 1200 }, duration: 3.5, ease: "power2.inOut", scrollTrigger: { trigger: ".ink-reveal-container", start: "top 75%", toggleActions: "play none none reverse" }});
+      }
+
+      // 3D Mouse-Tilt
+      const tiltWrapper = document.getElementById('tilt-wrapper');
+      const tiltTarget = document.getElementById('tilt-target');
+      const glare = document.getElementById('glare-effect');
+
+      if (tiltWrapper && tiltTarget && glare) {
+        const xTo = gsap.quickTo(tiltTarget, "rotateY", { duration: 0.6, ease: "power3.out" });
+        const yTo = gsap.quickTo(tiltTarget, "rotateX", { duration: 0.6, ease: "power3.out" });
+        const glareXTo = gsap.quickTo(glare, "xPercent", { duration: 0.6, ease: "power3.out" });
+        const glareYTo = gsap.quickTo(glare, "yPercent", { duration: 0.6, ease: "power3.out" });
+
+        window.addEventListener('mousemove', (e) => {
+          const rect = tiltTarget.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+          const relX = (e.clientX - centerX) / window.innerWidth;
+          const relY = (e.clientY - centerY) / window.innerHeight;
+
+          xTo(relX * 50); yTo(relY * -50);
+          glareXTo(relX * -150); glareYTo(relY * -150);
+        });
+        document.body.addEventListener('mouseleave', () => { xTo(0); yTo(0); glareXTo(0); glareYTo(0); });
+      }
+
+      // ≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+      // 【強化】Tunnel Parallax (多層トンネルアニメーション)
+      // ≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+      gsap.utils.toArray('.parallax-wrap').forEach((wrap: any) => {
+        const speed = parseFloat(wrap.getAttribute('data-speed')) || 1;
+        const targetZ = parseFloat(wrap.getAttribute('data-z')) || 1; // 拡大率（奥から手前へ）
+        const targetX = parseFloat(wrap.getAttribute('data-x')) || 0; // 放射状に広がる距離
+        const isForeground = speed >= 2; // スピードが2以上のものは「一番手前」と判定
+
+        gsap.to(wrap, {
+          y: () => -window.innerHeight * speed * 0.8, // スクロールで上に移動
+          x: targetX, // 横方向に広がってカメラを避ける
+          scale: targetZ, // 画面手前に迫ってくるように巨大化
+          opacity: isForeground ? 0 : undefined, // 手前のレイヤーはカメラを通り過ぎる時にフェードアウト
+          ease: "power2.in", // だんだん加速する（迫り来る感覚）
+          scrollTrigger: {
+            trigger: document.body,
+            start: "top top",
+            end: "bottom top",
+            scrub: 1.5 // 慣性を少し強めに
+          }
+        });
+      });
+
+      // 背景歪み（Liquid Distortion）ロジックは完全に削除しました
     });
   </script>
 </Layout>
